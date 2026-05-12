@@ -1,0 +1,189 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Mail, Linkedin, MapPin, GraduationCap, FlaskConical, Briefcase, Award, FileText } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+export default function ProfileWebsite() {
+  const researchHighlights = [
+    "Hybrid plasma–electrochemical ammonia synthesis under ambient conditions",
+    "Non-thermal plasma activation of nitrogen and water to generate reactive nitrogen intermediates",
+    "Electrochemical hydrogenation pathways for sustainable NH₃ production",
+    "Catalyst, electrolyte, plasma mode, temperature, and flow-rate optimization"
+  ];
+
+  const skills = [
+    "Electrochemistry", "Non-thermal plasma", "Ammonia synthesis", "Materials characterization", "SEM", "EIS", "LSV", "CV", "Chronoamperometry", "Origin", "VersaStudio", "Failure analysis"
+  ];
+
+  const experience = [
+    {
+      title: "PhD Researcher, Mechanical Engineering",
+      place: "University of Massachusetts Lowell",
+      text: "Developing a hybrid plasma–electrochemical platform for sustainable ammonia production using nitrogen and water under ambient conditions."
+    },
+    {
+      title: "Teaching Assistant, Materials Science for Engineers",
+      place: "UMass Lowell",
+      text: "Led laboratory instruction, demonstrations, grading, interviews, and technical guidance for undergraduate mechanical engineering students."
+    },
+    {
+      title: "Materials Engineer",
+      place: "Faurecia Clean Mobility / Alten Technology",
+      text: "Performed failure analysis, weld evaluation, microstructure analysis, SEM investigation, and customer-focused technical reporting for automotive exhaust systems."
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-slate-200">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="font-bold text-lg">Snigdha Rashinkar</div>
+          <nav className="hidden md:flex gap-6 text-sm text-slate-600">
+            <a href="#about" className="hover:text-slate-900">About</a>
+            <a href="#research" className="hover:text-slate-900">Research</a>
+            <a href="#experience" className="hover:text-slate-900">Experience</a>
+            <a href="#contact" className="hover:text-slate-900">Contact</a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section className="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-10 items-center">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <p className="text-sm uppercase tracking-widest text-slate-500 mb-4">PhD Researcher · Materials Engineer · Educator</p>
+            <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-6">
+              Advancing sustainable ammonia synthesis through plasma–electrochemical systems.
+            </h1>
+            <p className="text-lg text-slate-600 mb-8 leading-relaxed">
+              I am a PhD researcher in Mechanical Engineering with a background in Materials Science, electrochemistry, plasma-assisted catalysis, and industrial failure analysis. My work focuses on developing cleaner pathways for ammonia production under ambient conditions.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Button className="rounded-2xl">View Research</Button>
+              <Button variant="outline" className="rounded-2xl">Download CV</Button>
+            </div>
+          </motion.div>
+
+          <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, delay: 0.15 }}>
+            <Card className="rounded-3xl shadow-lg border-slate-200">
+              <CardContent className="p-8">
+                <div className="aspect-square rounded-3xl bg-gradient-to-br from-slate-200 to-slate-100 flex items-center justify-center mb-6">
+                  <span className="text-7xl font-bold text-slate-400">SR</span>
+                </div>
+                <div className="space-y-3 text-sm text-slate-600">
+                  <div className="flex items-center gap-3"><MapPin size={18} /> Massachusetts, USA</div>
+                  <div className="flex items-center gap-3"><GraduationCap size={18} /> PhD Mechanical Engineering</div>
+                  <div className="flex items-center gap-3"><FlaskConical size={18} /> Sustainable ammonia synthesis</div>
+                  <div className="flex items-center gap-3"><Briefcase size={18} /> Materials engineering experience</div>
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        </section>
+
+        <section id="about" className="bg-white border-y border-slate-200">
+          <div className="max-w-6xl mx-auto px-6 py-16">
+            <h2 className="text-3xl font-bold mb-6">About Me</h2>
+            <p className="text-slate-600 text-lg leading-relaxed max-w-4xl">
+              I combine academic research with hands-on engineering experience to solve problems in sustainable energy and materials systems. Before my PhD, I worked in materials engineering roles involving failure analysis, metallurgical evaluation, SEM characterization, weld assessment, and technical reporting. Today, my research connects plasma science, electrochemistry, and catalysis to explore practical routes for green ammonia production.
+            </p>
+          </div>
+        </section>
+
+        <section id="research" className="max-w-6xl mx-auto px-6 py-16">
+          <div className="grid md:grid-cols-2 gap-10">
+            <div>
+              <h2 className="text-3xl font-bold mb-6">Research Focus</h2>
+              <p className="text-slate-600 text-lg leading-relaxed mb-6">
+                My doctoral research investigates ammonia synthesis using a synergistic plasma–electrochemical nitrogen reduction system. The approach uses non-thermal plasma to activate nitrogen and water, followed by electrochemical reduction of nitrogen-containing intermediates to ammonia.
+              </p>
+              <Button variant="outline" className="rounded-2xl">Read More</Button>
+            </div>
+            <div className="grid gap-4">
+              {researchHighlights.map((item, index) => (
+                <Card key={index} className="rounded-2xl border-slate-200 shadow-sm">
+                  <CardContent className="p-5 flex gap-4 items-start">
+                    <FlaskConical className="mt-1 shrink-0" size={20} />
+                    <p className="text-slate-700">{item}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white border-y border-slate-200">
+          <div className="max-w-6xl mx-auto px-6 py-16">
+            <h2 className="text-3xl font-bold mb-8">Technical Skills</h2>
+            <div className="flex flex-wrap gap-3">
+              {skills.map((skill) => (
+                <span key={skill} className="px-4 py-2 rounded-full bg-slate-100 text-slate-700 text-sm border border-slate-200">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="experience" className="max-w-6xl mx-auto px-6 py-16">
+          <h2 className="text-3xl font-bold mb-8">Experience</h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {experience.map((item, index) => (
+              <Card key={index} className="rounded-3xl border-slate-200 shadow-sm">
+                <CardContent className="p-6">
+                  <h3 className="font-bold text-xl mb-2">{item.title}</h3>
+                  <p className="text-sm text-slate-500 mb-4">{item.place}</p>
+                  <p className="text-slate-600 leading-relaxed">{item.text}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        <section className="bg-slate-900 text-white">
+          <div className="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-3 gap-6">
+            <div className="flex gap-4 items-start">
+              <Award className="shrink-0" />
+              <div>
+                <h3 className="font-bold mb-2">Research Impact</h3>
+                <p className="text-slate-300">Focused on scalable, lower-carbon ammonia production pathways.</p>
+              </div>
+            </div>
+            <div className="flex gap-4 items-start">
+              <FileText className="shrink-0" />
+              <div>
+                <h3 className="font-bold mb-2">Publications</h3>
+                <p className="text-slate-300">Manuscripts and conference presentations in sustainable energy systems.</p>
+              </div>
+            </div>
+            <div className="flex gap-4 items-start">
+              <Briefcase className="shrink-0" />
+              <div>
+                <h3 className="font-bold mb-2">Career Direction</h3>
+                <p className="text-slate-300">Open to research, materials engineering, electrochemistry, and sustainability roles.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="max-w-6xl mx-auto px-6 py-16 text-center">
+          <h2 className="text-3xl font-bold mb-4">Let’s Connect</h2>
+          <p className="text-slate-600 mb-8 max-w-2xl mx-auto">
+            I am interested in collaborations, research discussions, teaching opportunities, and roles related to sustainable energy, materials engineering, and electrochemical systems.
+          </p>
+          <div className="flex justify-center gap-3 flex-wrap">
+            <Button className="rounded-2xl flex gap-2"><Mail size={18} /> Email Me</Button>
+            <Button variant="outline" className="rounded-2xl flex gap-2"><Linkedin size={18} /> LinkedIn</Button>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-slate-200 bg-white">
+        <div className="max-w-6xl mx-auto px-6 py-6 text-sm text-slate-500 flex flex-col md:flex-row justify-between gap-3">
+          <p>© 2026 Snigdha Rashinkar</p>
+          <p>Designed for academic, research, and professional visibility.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
